@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بلّغ صاحب العربية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --navy: #0f1b2d;
+      --navy-2: #1b2a44;
+      --gold: #c9a24a;
+      --gold-light: #f1d88a;
+      --cream: #fbf7ee;
+    }
+    body {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(201,162,74,0.18), transparent 40%),
+        radial-gradient(circle at 80% 90%, rgba(201,162,74,0.15), transparent 40%),
+        linear-gradient(160deg, var(--navy), var(--navy-2));
+      color: var(--cream);
+    }
+    .card {
+      position: relative;
+      background: linear-gradient(180deg, #fffdf7, #f7f0e0);
+      border-radius: 6px;
+      padding: 34px 26px 28px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      color: var(--navy);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45), inset 0 0 0 1px rgba(201,162,74,0.6);
+    }
+    /* إطار ذهبي مزدوج */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid var(--gold);
+      border-radius: 4px;
+      pointer-events: none;
+    }
+    /* زخارف الزوايا */
+    .corner {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      color: var(--gold);
+      font-size: 26px;
+      line-height: 34px;
+      text-align: center;
+      background: var(--cream);
+      z-index: 2;
+    }
+    .corner.tl { top: 2px; left: 2px; }
+    .corner.tr { top: 2px; right: 2px; }
+    .corner.bl { bottom: 2px; left: 2px; }
+    .corner.br { bottom: 2px; right: 2px; }
+
+    .emblem {
+      font-size: 34px;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    h1 {
+      font-size: 28px;
+      margin: 0 0 6px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--gold);
+      margin: 10px 0 16px;
+      font-size: 14px;
+    }
+    .divider::before, .divider::after {
+      content: "";
+      height: 1px;
+      width: 60px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .divider::after { transform: scaleX(-1); }
+    p.sub {
+      color: #4a4a4a;
+      font-size: 17px;
+      line-height: 1.7;
+      margin: 0 0 18px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .chip {
+      width: auto;
+      margin-top: 0;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 15px;
+      background: transparent;
+      color: var(--navy);
+      border: 1px solid var(--gold);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .chip:hover {
+      background: var(--navy);
+      color: var(--gold-light);
+    }
+    textarea {
+      width: 100%;
+      min-height: 80px;
+      padding: 12px;
+      border: 1px solid var(--gold);
+      border-radius: 2px;
+      background: #fff;
+      font-size: 16px;
+      font-family: inherit;
+      color: var(--navy);
+      resize: vertical;
+      outline: none;
+    }
+    textarea:focus { box-shadow: 0 0 0 2px rgba(201,162,74,0.35); }
+    button.send {
+      width: 100%;
+      margin-top: 16px;
+      padding: 14px;
+      font-family: inherit;
+      font-size: 19px;
+      font-weight: 700;
+      border: 1px solid var(--gold);
+      border-radius: 2px;
+      background: linear-gradient(180deg, var(--navy-2), var(--navy));
+      color: var(--gold-light);
+      letter-spacing: 0.5px;
+      cursor: pointer;
+    }
+    button.send:hover { background: linear-gradient(180deg, #223456, #142238); }
+    button.send:disabled { opacity: 0.5; cursor: not-allowed; }
+    #status { margin-top: 14px; font-size: 16px; min-height: 22px; }
+    .ok { color: #2e7d32; }
+    .err { color: #a32020; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="corner tl">❦</span>
+    <span class="corner tr">❦</span>
+    <span class="corner bl">❦</span>
+    <span class="corner br">❦</span>
+
+    <div class="emblem">✦</div>
+    <h1>عربيتي قافلة الطريق؟</h1>
+    <div class="divider">◆</div>
+    <p class="sub">لو عربيتي مضايقة أو محتاجة تتحرك، ابعتلنا تنبيه بسيط وهيوصل لصاحبها فوراً.</p>
+
+    <div class="chips">
+      <button type="button" class="chip" onclick="setTemplate(this)">أنا محتاج أخرج، لو سمحت تتحرك</button>
+      <button type="button" class="chip" onclick="setTemplate(this)">أنا مش قادر أدخل العمارة، لو سمحت تتحرك</button>
+      <button type="button" class="chip" onclick="setTemplate(this)">أنا شايف أنوار العربية مفتوحة</button>
+      <button type="button" class="chip" onclick="setTemplate(this)">خلي بالك الكاوتش نايم</button>
+      <button type="button" class="chip" onclick="setTemplate(this)">أنا عايز أعدي من هنا، لو سمحت تتحرك</button>
+    </div>
+
+    <textarea id="msg" maxlength="150" placeholder="رسالة اختيارية، أو اختار نموذج فوق"></textarea>
+
+    <button id="sendBtn" class="send" onclick="sendAlert()">بلّغ صاحب العربية</button>
+    <div id="status"></div>
+  </div>
+
+  <script>
+    // غيّر الاسم ده لاسم عشوائي صعب التخمين، وخليه سري قدر الإمكان
+    const TOPIC = "parking-7fK9qLm2Zt4w";
+
+    // حد زمني بين كل تنبيه والتاني (بالمللي ثانية) لمنع السبام
+    const COOLDOWN_MS = 5 * 60 * 1000;
+    const LAST_KEY = "lastParkingAlert";
+
+    // يملأ خانة الرسالة بالنموذج اللي اتضغط عليه
+    function setTemplate(el) {
+      document.getElementById("msg").value = el.textContent;
+    }
+
+    async function sendAlert() {
+      const btn = document.getElementById("sendBtn");
+      const status = document.getElementById("status");
+      const msg = document.getElementById("msg").value.trim();
+
+      const last = Number(localStorage.getItem(LAST_KEY) || 0);
+      const wait = COOLDOWN_MS - (Date.now() - last);
+      if (wait > 0) {
+        status.className = "err";
+        status.textContent = "استنى " + Math.ceil(wait / 60000) + " دقيقة قبل ما تبعت تنبيه تاني.";
+        return;
+      }
+
+      btn.disabled = true;
+      status.className = "";
+      status.textContent = "جاري الإرسال...";
+
+      try {
+        const res = await fetch("https://ntfy.sh/" + TOPIC, {
+          method: "POST",
+          headers: {
+            "Title": "Car alert",
+            "Priority": "high",
+            "Tags": "warning,car"
+          },
+          body: msg || "عربيتي محتاجة أتحرك"
+        });
+
+        if (!res.ok) throw new Error("HTTP " + res.status);
+
+        localStorage.setItem(LAST_KEY, String(Date.now()));
+        status.className = "ok";
+        status.textContent = "تم إرسال التنبيه لصاحب العربية ✅";
+        document.getElementById("msg").value = "";
+      } catch (e) {
+        status.className = "err";
+        status.textContent = "حصلت مشكلة في الإرسال، حاول تاني.";
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
